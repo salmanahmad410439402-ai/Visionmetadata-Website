@@ -81,9 +81,8 @@ const ChromeExtension = () => {
         <title>Free Adobe Stock Chrome Extension | Tagyfy Pro</title>
         <meta
           name="description"
-          content="100% free Chrome extension for Adobe Stock contributors. Update approved assets and generate fresh metadata directly inside the contributor dashboard using Gemini, ChatGPT, Groq, and Mistral."
+          content="Free Adobe Stock Chrome extension: generate & review metadata drafts in the contributor dashboard with Gemini, OpenAI, Groq & Mistral."
         />
-      <link rel="canonical" href="https://tagyfy.com/chrome-extension" />
     </Helmet>
       <main className="max-w-6xl mx-auto" ref={ref as React.RefObject<HTMLElement>}>
         

@@ -7,9 +7,8 @@ const ContactPage = () => (
       <title>Contact & Support | Tagyfy Pro</title>
       <meta
         name="description"
-        content="Contact Tagyfy Pro for help with licence keys, orders, refunds or bulk processing. Support is handled directly by the developer, with a reply typically within one working day."
+        content="Get direct help from developer Salman Ahmad for Tagyfy Pro license keys, refunds, technical troubleshooting, or editorial corrections."
       />
-      <link rel="canonical" href="https://tagyfy.com/contact" />
     </Helmet>
     <main>
       <ContactSection />

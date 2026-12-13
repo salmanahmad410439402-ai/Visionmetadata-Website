@@ -75,7 +75,7 @@ const Blogs = () => {
         <title>Blog — Stock Contributor Knowledge Base | Tagyfy Pro</title>
         <meta
           name="description"
-          content="Practical guides for stock media contributors: how marketplaces review titles and keywords, IPTC/XMP standards, releases, vector pre-flight checks, and compliance rules."
+          content="Stock contributor guides: IPTC/XMP standards, marketplace title & keyword rules, releases, vector pre-flight checks & CSV workflows."
         />
         <meta property="og:title" content="Stock Contributor Knowledge Base | Tagyfy Pro" />
         <meta
@@ -83,7 +83,6 @@ const Blogs = () => {
           content="Practical guides for stock media contributors: how marketplaces review titles and keywords, IPTC/XMP standards, releases, and compliance rules."
         />
         <meta property="og:url" content="https://tagyfy.com/blogs" />
-        <link rel="canonical" href="https://tagyfy.com/blogs" />
       </Helmet>
 
       <JsonLd

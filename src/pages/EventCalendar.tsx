@@ -274,9 +274,8 @@ const EventCalendar = () => {
         </title>
         <meta
           name="description"
-          content="Search seasonal holidays, commercial sales, and global awareness days by date or month. Includes Adobe Stock upload lead times, photo/vector/video concepts, trademark warnings, and copy-ready safe keywords."
+          content="Stock event calendar: seasonal holidays, sales & awareness days with Adobe Stock upload lead times, concepts & safe keywords."
         />
-        <link rel="canonical" href="https://tagyfy.com/event-calendar" />
       </Helmet>
 
       <JsonLd

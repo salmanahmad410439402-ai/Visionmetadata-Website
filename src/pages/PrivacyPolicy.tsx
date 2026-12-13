@@ -12,11 +12,10 @@ const PrivacyPolicy = () => {
         <title>Privacy Policy | Tagyfy Pro</title>
         <meta
           name="description"
-          content="Tagyfy Pro privacy policy. Learn how the Windows app and browser tools handle your media files, API keys, cookies, web beacons, analytics, and Google AdSense."
+          content="Tagyfy Pro privacy policy: how the Windows app & browser tools handle files, API keys, cookies, analytics & Google AdSense."
         />
         <meta property="og:title" content="Privacy Policy | Tagyfy Pro" />
         <meta property="og:url" content="https://tagyfy.com/privacy-policy" />
-        <link rel="canonical" href="https://tagyfy.com/privacy-policy" />
       </Helmet>
       <div className="max-w-4xl mx-auto" ref={ref as React.RefObject<HTMLDivElement>}>
         {/* Header */}

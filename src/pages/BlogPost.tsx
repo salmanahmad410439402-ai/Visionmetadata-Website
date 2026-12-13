@@ -25,6 +25,15 @@ import { JsonLd, articleSchema, breadcrumbSchema } from "@/lib/structuredData";
 import { formatBlogDate } from "./Blogs";
 import { toast } from "sonner";
 
+/** Keeps the <meta name="description"> within Google's ~155 character limit. */
+const trimMetaDescription = (text: string, max = 155): string => {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\u2014-]$/, "")}\u2026`;
+};
+
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
@@ -90,14 +99,13 @@ const BlogPost = () => {
     <div className="min-h-screen bg-background pt-28 pb-20 px-4 sm:px-6">
       <Helmet>
         <title>{currentPost.title} | Tagyfy Pro Blog</title>
-        <meta name="description" content={currentPost.summary} />
+        <meta name="description" content={trimMetaDescription(currentPost.summary)} />
         <meta property="og:title" content={currentPost.title} />
         <meta property="og:description" content={currentPost.summary} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://tagyfy.com/blog/${currentPost.slug}`} />
         <meta name="twitter:title" content={currentPost.title} />
         <meta name="twitter:description" content={currentPost.summary} />
-        <link rel="canonical" href={`https://tagyfy.com/blog/${currentPost.slug}`} />
       </Helmet>
 
       <JsonLd

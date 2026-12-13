@@ -26,9 +26,8 @@ const PlatformLimits = () => (
       <title>Stock Metadata Limits by Marketplace — Titles & Keywords Reference | Tagyfy Pro</title>
       <meta
         name="description"
-        content="Title length limits, keyword counts, CSV column names and common upload errors for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime and 123RF — with the official source linked for each."
+        content="Title limits, keyword counts & CSV columns for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime & 123RF — with sources."
       />
-      <link rel="canonical" href="https://tagyfy.com/metadata-limits" />
     </Helmet>
 
     <JsonLd

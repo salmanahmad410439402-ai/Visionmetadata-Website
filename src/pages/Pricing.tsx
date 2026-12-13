@@ -9,9 +9,8 @@ const Pricing = () => (
       <title>Pricing & License Plans | Tagyfy Pro</title>
       <meta
         name="description"
-        content="Transparent pricing for Tagyfy Pro with time-based license options. No hidden fees, a free 3-day trial, and a free Chrome extension for Adobe Stock workflows."
+        content="Transparent one-off pricing for Tagyfy Pro — fixed-term licenses, no auto-renewal, a free 3-day Windows trial & free browser tools."
       />
-      <link rel="canonical" href="https://tagyfy.com/pricing" />
     </Helmet>
     <main>
       <PricingSection />

@@ -24,9 +24,8 @@ const Index = () => {
         <title>Tagyfy Pro | AI-Powered Metadata Generator for Adobe Stock</title>
         <meta
           name="description"
-          content="Generate, optimize, and embed titles, descriptions, and keywords into your stock images, vectors, and videos in bulk using AI. Free online tool and Windows desktop app."
+          content="AI metadata generator for Adobe Stock — create titles, descriptions & keywords for stock images, vectors & videos. Free tools + Windows app."
         />
-      <link rel="canonical" href="https://tagyfy.com/" />
     </Helmet>
       <main className="space-y-0">
         {/* 1. Hero Section */}

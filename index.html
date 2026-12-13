@@ -8,11 +8,21 @@
   <meta name="theme-color" content="#4F46E5" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <!-- Fonts loaded asynchronously so they no longer block first paint (fonts keep font-display: swap) -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
+  </noscript>
   <title>Tagyfy Pro | AI-Powered Metadata Generator for Adobe Stock</title>
   <meta name="description"
     content="AI-Powered Metadata Tool for Stock Creators. Generate, optimize, and embed titles and keywords directly into your files." />
   <meta name="author" content="Tagyfy Pro" />
+  <meta name="keywords"
+    content="Adobe Stock metadata generator, stock photo keywords, AI metadata tool, IPTC XMP embedding, stock contributor tools, Shutterstock keywords, Freepik metadata, stock CSV converter, stock video metadata" />
+  <meta name="robots" content="index, follow" />
 
   <meta property="og:title" content="Tagyfy Pro" />
   <meta property="og:description"

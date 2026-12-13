@@ -9,9 +9,8 @@ const FAQ = () => (
       <title>Frequently Asked Questions | Tagyfy Pro</title>
       <meta
         name="description"
-        content="Answers to common questions about Tagyfy Pro: supported AI providers, file formats, trademark detection, batch processing, CSV exports, API key safety, and licensing."
+        content="FAQs about Tagyfy Pro: AI providers, 10 media formats, trademark detection, batch processing, CSV exports, API key safety & licensing."
       />
-      <link rel="canonical" href="https://tagyfy.com/faq" />
     </Helmet>
     <JsonLd
       data={[

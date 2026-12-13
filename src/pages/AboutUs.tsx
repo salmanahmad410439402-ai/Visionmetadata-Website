@@ -14,11 +14,10 @@ const AboutUs = () => {
         <title>About Salman Ahmad &amp; Tagyfy Pro — Independent Stock Contributor Tool</title>
         <meta
           name="description"
-          content="Meet Salman Ahmad, the stock contributor and vector designer behind Tagyfy Pro. Learn how our local-first Windows app, free browser tools, and contributor guides are built."
+          content="Meet Salman Ahmad, the stock contributor behind Tagyfy Pro — an AI metadata tool for Adobe Stock with free browser tools and a Windows app."
         />
         <meta property="og:title" content="About Salman Ahmad & Tagyfy Pro" />
         <meta property="og:url" content="https://tagyfy.com/about" />
-        <link rel="canonical" href="https://tagyfy.com/about" />
       </Helmet>
 
       <div className="max-w-5xl mx-auto" ref={ref as React.RefObject<HTMLDivElement>}>
