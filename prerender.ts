@@ -18,6 +18,20 @@ const SITE_URL = 'https://tagyfy.com';
 const ADSENSE_SCRIPT_TAG =
   '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3078074422458018" crossorigin="anonymous"></script>';
 
+/**
+ * Trims text to a Google-friendly meta description length without cutting
+ * mid-word. Used for blog summaries, which are written as long on-page
+ * introductions but must stay short in the <meta name="description"> tag.
+ */
+const metaDescription = (text: string, max = 155): string => {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\u2014-]$/, '')}\u2026`;
+};
+
+
 // ─── Generated from src/config/commerce.ts ─────────────────────────────────
 const SELLER_HTML = `
 <h2>Who you are buying from</h2>
@@ -689,6 +703,27 @@ const ORGANISATION_SCHEMA = [
       jobTitle: 'Stock contributor and software developer',
     },
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Tagyfy Pro',
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.jpg`,
+    description:
+      'Independent software business operated by Salman Ahmad, a stock contributor and developer based in Pakistan. Sells AI metadata software for stock media contributors worldwide.',
+    email: SELLER.supportEmail,
+    priceRange: '$1.75 - $16.82',
+    areaServed: 'Worldwide',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'Pakistan',
+    },
+    founder: {
+      '@type': 'Person',
+      name: SELLER.operator,
+      jobTitle: 'Stock contributor and software developer',
+    },
+  },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tagyfy Pro', url: SITE_URL },
 ];
 
@@ -841,25 +876,25 @@ interface PageSpec {
 }
 
 const PAGES: PageSpec[] = [
-  { path: '/', title: 'Tagyfy Pro | AI-Powered Metadata Generator for Adobe Stock', desc: 'Generate, validate, and embed titles, descriptions, and keywords into your stock images, vectors, and videos using AI. Free online tools and Windows desktop app.', content: CONTENT_HOME, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '1.0', schema: [ORGANISATION_SCHEMA, SOFTWARE_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }])] },
-  { path: '/about', title: 'About Salman Ahmad & Tagyfy Pro — Independent Stock Contributor Tool', desc: 'Meet Salman Ahmad, the stock contributor and vector designer behind Tagyfy Pro. Learn how our local-first Windows app, free browser tools, and contributor guides are built.', content: CONTENT_ABOUT, adsense: false, lastmod: '2026-10-26', changefreq: 'monthly', priority: '0.7', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])] },
-  { path: '/features', title: 'Features — Batch Processing, Trademark Filter & Embedding | Tagyfy Pro', desc: 'Explore Tagyfy Pro features: 4-provider AI vision analysis, batch metadata generation, local IPTC/XMP embedding across 10 formats, trademark sniffer, and 6-marketplace CSV exports.', content: CONTENT_FEATURES, adsense: false, lastmod: '2026-10-26', changefreq: 'monthly', priority: '0.8', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }])] },
-  { path: '/pricing', title: 'Pricing & License Plans | Tagyfy Pro', desc: 'Transparent one-off pricing for Tagyfy Pro with fixed-term license options. No auto-renewal, a free 3-day Windows trial, and free browser tools for stock contributors.', content: CONTENT_PRICING, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.8', schema: [SOFTWARE_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }])] },
-  { path: '/download', title: 'Download Tagyfy Pro for Windows | Trial, Verification & Uninstall Info', desc: 'Download Tagyfy Pro v1.3.6 for Windows 10 and 11. Includes 3-day free trial, publisher verification details, system requirements, and complete uninstallation steps.', content: CONTENT_DOWNLOAD, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.8', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Download', path: '/download' }])] },
-  { path: '/contact', title: 'Contact & Support | Tagyfy Pro', desc: 'Get direct help from developer Salman Ahmad for Tagyfy Pro license keys, refunds, technical troubleshooting, or editorial corrections.', content: CONTENT_CONTACT, adsense: false, lastmod: '2026-10-26', changefreq: 'monthly', priority: '0.7', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])] },
-  { path: '/faq', title: 'Frequently Asked Questions | Tagyfy Pro', desc: 'Answers to common questions about Tagyfy Pro: supported AI providers, 10 media formats, trademark detection, batch processing, CSV exports, API key safety, and licensing.', content: CONTENT_FAQ, adsense: true, lastmod: '2026-10-26', changefreq: 'monthly', priority: '0.8', schema: [FAQ_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }])] },
-  { path: '/tutorials', title: 'Tutorials & Video Guides — Gemini API Quota & Batch Setup | Tagyfy Pro', desc: 'Step-by-step video tutorials and written guides: learn how to get more free Google Gemini API quota across multiple Google Cloud projects, configure multi-key rotation, and run metadata batches in Tagyfy Pro.', content: CONTENT_TUTORIALS, adsense: true, lastmod: '2026-10-30', changefreq: 'monthly', priority: '0.8', schema: [GEMINI_QUOTA_VIDEO_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Tutorials & Video Guides', path: '/tutorials' }])] },
-  { path: '/blogs', title: 'Blog — Stock Contributor Knowledge Base | Tagyfy Pro', desc: 'Practitioner-written guides for stock media contributors: IPTC/XMP metadata standards, marketplace title and keyword rules, model and property releases, vector pre-flight checks, and CSV workflows.', content: CONTENT_BLOGS, adsense: true, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.9', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/blogs' }])] },
-  { path: '/chrome-extension', title: 'Free Adobe Stock Chrome Extension | Tagyfy Pro', desc: 'Free Chrome extension for Adobe Stock contributors. Generate and review metadata drafts inside the contributor dashboard using Gemini, OpenAI, Groq, and Mistral AI.', content: CONTENT_CHROME_EXTENSION, adsense: false, lastmod: '2026-10-26', changefreq: 'monthly', priority: '0.7', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Chrome extension', path: '/chrome-extension' }])] },
-  { path: '/tool', title: 'Free Online Metadata Generator Tool | Tagyfy Pro', desc: 'Generate draft titles, descriptions, and keywords for stock images and videos in your browser. Try the instant Sample Demo with no API key or connect Gemini, OpenAI, Groq, or Mistral.', content: CONTENT_TOOL, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.9', schema: [WEBAPP_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Free tool', path: '/tool' }])] },
-  { path: '/metadata-checker', title: 'Free Stock Metadata & Trademark Checker — 6-Marketplace Validator | Tagyfy Pro', desc: 'Validate stock photo, vector, and video titles and keywords against Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime, and 123RF rules in your browser with no API key.', content: CONTENT_METADATA_CHECKER, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.9', schema: [CHECKER_WEBAPP_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Metadata Checker', path: '/metadata-checker' }])] },
-  { path: '/stock-csv-converter', title: 'Free Multi-Agency Stock CSV Converter & Fixer — Adobe Stock, Shutterstock & Freepik | Tagyfy Pro', desc: 'Convert one stock metadata CSV into upload-ready spreadsheets for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime, and 123RF in your browser with automatic delimiter, BOM, category, and trademark fixing.', content: CONTENT_CSV_CONVERTER, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.9', schema: [CSV_CONVERTER_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Stock CSV Converter', path: '/stock-csv-converter' }])] },
-  { path: '/event-calendar', title: 'Stock Contributor Event Calendar & Upload Planner — Adobe Stock & Shutterstock | Tagyfy Pro', desc: 'Search seasonal holidays, commercial sales, and global awareness days by date or month. Includes Adobe Stock upload lead times, photo/vector/video concepts, trademark warnings, and copy-ready safe keywords.', content: CONTENT_EVENT_CALENDAR, adsense: false, lastmod: '2026-10-26', changefreq: 'weekly', priority: '0.9', schema: [EVENT_CALENDAR_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Stock Event Calendar', path: '/event-calendar' }])] },
-  { path: '/metadata-limits', title: 'Stock Metadata Limits by Marketplace — Titles & Keywords Reference | Tagyfy Pro', desc: 'Title length limits, keyword counts, CSV column names and common upload errors for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime and 123RF — each with its official source linked.', content: CONTENT_METADATA_LIMITS, adsense: true, lastmod: '2026-10-26', changefreq: 'monthly', priority: '0.9', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Metadata limits', path: '/metadata-limits' }])] },
-  { path: '/privacy-policy', title: 'Privacy Policy | Tagyfy Pro', desc: 'Tagyfy Pro privacy policy. Learn how the Windows app and browser tools handle your media files, API keys, cookies, web beacons, analytics, and Google AdSense.', content: CONTENT_PRIVACY, adsense: false, lastmod: '2026-10-26', changefreq: 'yearly', priority: '0.5', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy' }])] },
-  { path: '/terms', title: 'Terms of Service | Tagyfy Pro', desc: 'Terms and conditions for using Tagyfy Pro desktop application, browser utilities, and Chrome extension.', content: CONTENT_TERMS, adsense: false, lastmod: '2026-10-26', changefreq: 'yearly', priority: '0.5', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms' }])] },
-  { path: '/refund-policy', title: 'Refund Policy | Tagyfy Pro', desc: 'Tagyfy Pro refund policy. Understand our 3-day free trial, refund eligibility criteria, and how to request a refund.', content: CONTENT_REFUND, adsense: false, lastmod: '2026-10-26', changefreq: 'yearly', priority: '0.5', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Refund Policy', path: '/refund-policy' }])] },
-  { path: '/editorial-policy', title: 'Editorial Standards & Corrections | Tagyfy Pro', desc: 'How the guides and documentation on tagyfy.com are researched, written, reviewed and corrected by Salman Ahmad.', content: CONTENT_EDITORIAL, adsense: false, lastmod: '2026-10-26', changefreq: 'yearly', priority: '0.6', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Editorial standards', path: '/editorial-policy' }])] },
+  { path: '/', title: 'Tagyfy Pro | AI-Powered Metadata Generator for Adobe Stock', desc: 'AI metadata generator for Adobe Stock — create titles, descriptions & keywords for stock images, vectors & videos. Free tools + Windows app.', content: CONTENT_HOME, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '1.0', schema: [ORGANISATION_SCHEMA, SOFTWARE_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }])] },
+  { path: '/about', title: 'About Salman Ahmad & Tagyfy Pro — Independent Stock Contributor Tool', desc: 'Meet Salman Ahmad, the stock contributor behind Tagyfy Pro — an AI metadata tool for Adobe Stock with free browser tools and a Windows app.', content: CONTENT_ABOUT, adsense: false, lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.7', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])] },
+  { path: '/features', title: 'Features — Batch Processing, Trademark Filter & Embedding | Tagyfy Pro', desc: 'Tagyfy Pro features: 4-provider AI vision analysis, batch metadata generation, IPTC/XMP embedding, trademark sniffer & 6-marketplace CSV exports.', content: CONTENT_FEATURES, adsense: false, lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.8', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Features', path: '/features' }])] },
+  { path: '/pricing', title: 'Pricing & License Plans | Tagyfy Pro', desc: 'Transparent one-off pricing for Tagyfy Pro — fixed-term licenses, no auto-renewal, a free 3-day Windows trial & free browser tools.', content: CONTENT_PRICING, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.8', schema: [SOFTWARE_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }])] },
+  { path: '/download', title: 'Download Tagyfy Pro for Windows | Trial, Verification & Uninstall Info', desc: 'Download Tagyfy Pro v1.3.6 for Windows 10 & 11. Free 3-day trial, publisher verification, system requirements & uninstall steps.', content: CONTENT_DOWNLOAD, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.8', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Download', path: '/download' }])] },
+  { path: '/contact', title: 'Contact & Support | Tagyfy Pro', desc: 'Get direct help from developer Salman Ahmad for Tagyfy Pro license keys, refunds, technical troubleshooting, or editorial corrections.', content: CONTENT_CONTACT, adsense: false, lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.7', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])] },
+  { path: '/faq', title: 'Frequently Asked Questions | Tagyfy Pro', desc: 'FAQs about Tagyfy Pro: AI providers, 10 media formats, trademark detection, batch processing, CSV exports, API key safety & licensing.', content: CONTENT_FAQ, adsense: true, lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.8', schema: [FAQ_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }])] },
+  { path: '/tutorials', title: 'Tutorials & Video Guides — Gemini API Quota & Batch Setup | Tagyfy Pro', desc: 'Video tutorials: get more free Gemini API quota, set up multi-key rotation & run metadata batches in Tagyfy Pro — step by step.', content: CONTENT_TUTORIALS, adsense: true, lastmod: '2026-10-30', changefreq: 'monthly', priority: '0.8', schema: [GEMINI_QUOTA_VIDEO_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Tutorials & Video Guides', path: '/tutorials' }])] },
+  { path: '/blogs', title: 'Blog — Stock Contributor Knowledge Base | Tagyfy Pro', desc: 'Stock contributor guides: IPTC/XMP standards, marketplace title & keyword rules, releases, vector pre-flight checks & CSV workflows.', content: CONTENT_BLOGS, adsense: true, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.9', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/blogs' }])] },
+  { path: '/chrome-extension', title: 'Free Adobe Stock Chrome Extension | Tagyfy Pro', desc: 'Free Adobe Stock Chrome extension: generate & review metadata drafts in the contributor dashboard with Gemini, OpenAI, Groq & Mistral.', content: CONTENT_CHROME_EXTENSION, adsense: false, lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.7', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Chrome extension', path: '/chrome-extension' }])] },
+  { path: '/tool', title: 'Free Online Metadata Generator Tool | Tagyfy Pro', desc: 'Free online metadata generator: draft titles, descriptions & keywords for stock images & videos in your browser — no API key needed.', content: CONTENT_TOOL, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.9', schema: [WEBAPP_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Free tool', path: '/tool' }])] },
+  { path: '/metadata-checker', title: 'Free Stock Metadata & Trademark Checker — 6-Marketplace Validator | Tagyfy Pro', desc: 'Free metadata & trademark checker: validate titles & keywords against Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime & 123RF.', content: CONTENT_METADATA_CHECKER, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.9', schema: [CHECKER_WEBAPP_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Metadata Checker', path: '/metadata-checker' }])] },
+  { path: '/stock-csv-converter', title: 'Free Multi-Agency Stock CSV Converter & Fixer — Adobe Stock, Shutterstock & Freepik | Tagyfy Pro', desc: 'Convert one stock CSV into upload-ready spreadsheets for Adobe Stock, Shutterstock, Freepik & more — with delimiter, BOM & trademark fixes.', content: CONTENT_CSV_CONVERTER, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.9', schema: [CSV_CONVERTER_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Stock CSV Converter', path: '/stock-csv-converter' }])] },
+  { path: '/event-calendar', title: 'Stock Contributor Event Calendar & Upload Planner — Adobe Stock & Shutterstock | Tagyfy Pro', desc: 'Stock event calendar: seasonal holidays, sales & awareness days with Adobe Stock upload lead times, concepts & safe keywords.', content: CONTENT_EVENT_CALENDAR, adsense: false, lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.9', schema: [EVENT_CALENDAR_SCHEMA, breadcrumb([{ name: 'Home', path: '/' }, { name: 'Stock Event Calendar', path: '/event-calendar' }])] },
+  { path: '/metadata-limits', title: 'Stock Metadata Limits by Marketplace — Titles & Keywords Reference | Tagyfy Pro', desc: 'Title limits, keyword counts & CSV columns for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime & 123RF — with sources.', content: CONTENT_METADATA_LIMITS, adsense: true, lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.9', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Metadata limits', path: '/metadata-limits' }])] },
+  { path: '/privacy-policy', title: 'Privacy Policy | Tagyfy Pro', desc: 'Tagyfy Pro privacy policy: how the Windows app & browser tools handle files, API keys, cookies, analytics & Google AdSense.', content: CONTENT_PRIVACY, adsense: false, lastmod: '2026-12-13', changefreq: 'yearly', priority: '0.5', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy' }])] },
+  { path: '/terms', title: 'Terms of Service | Tagyfy Pro', desc: 'Terms and conditions for using Tagyfy Pro desktop application, browser utilities, and Chrome extension.', content: CONTENT_TERMS, adsense: false, lastmod: '2026-12-13', changefreq: 'yearly', priority: '0.5', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms' }])] },
+  { path: '/refund-policy', title: 'Refund Policy | Tagyfy Pro', desc: 'Tagyfy Pro refund policy. Understand our 3-day free trial, refund eligibility criteria, and how to request a refund.', content: CONTENT_REFUND, adsense: false, lastmod: '2026-12-13', changefreq: 'yearly', priority: '0.5', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Refund Policy', path: '/refund-policy' }])] },
+  { path: '/editorial-policy', title: 'Editorial Standards & Corrections | Tagyfy Pro', desc: 'How the guides and documentation on tagyfy.com are researched, written, reviewed and corrected by Salman Ahmad.', content: CONTENT_EDITORIAL, adsense: false, lastmod: '2026-12-13', changefreq: 'yearly', priority: '0.6', schema: [breadcrumb([{ name: 'Home', path: '/' }, { name: 'Editorial standards', path: '/editorial-policy' }])] },
 ];
 
 // ─── Add individual blog posts dynamically ─────────────────────────────────
@@ -962,7 +997,7 @@ BLOG_POSTS.forEach((post) => {
   PAGES.push({
     path: `/blog/${post.slug}`,
     title: `${post.title} | Tagyfy Pro Blog`,
-    desc: post.summary,
+    desc: metaDescription(post.summary),
     content: contentHtml,
     ogType: 'article',
     adsense: true,

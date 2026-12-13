@@ -308,9 +308,8 @@ const StockCsvConverter = () => {
         </title>
         <meta
           name="description"
-          content="Convert one stock metadata CSV into upload-ready spreadsheets for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime, and 123RF in your browser. Fixes delimiters, UTF-8 BOM, categories, duplicates, and trademarks with no API key."
+          content="Convert one stock CSV into upload-ready spreadsheets for Adobe Stock, Shutterstock, Freepik & more — with delimiter, BOM & trademark fixes."
         />
-        <link rel="canonical" href="https://tagyfy.com/stock-csv-converter" />
       </Helmet>
 
       <JsonLd

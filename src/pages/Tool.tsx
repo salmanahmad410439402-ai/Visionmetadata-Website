@@ -36,9 +36,8 @@ export const ToolPage: React.FC = () => {
         <title>Free Online Metadata Generator Tool | Tagyfy Pro</title>
         <meta
           name="description"
-          content="Generate draft titles, descriptions, and keywords for supported stock images and videos in your browser. Bring your own AI provider key and review every result before submission."
+          content="Free online metadata generator: draft titles, descriptions & keywords for stock images & videos in your browser — no API key needed."
         />
-      <link rel="canonical" href="https://tagyfy.com/tool" />
     </Helmet>
       <AssetsProvider>
         <div className="min-h-screen bg-background text-foreground flex flex-col justify-between pt-16 sm:pt-20">

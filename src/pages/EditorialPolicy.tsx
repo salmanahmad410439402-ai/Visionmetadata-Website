@@ -44,7 +44,6 @@ const EditorialPolicy = () => (
         name="description"
         content="How the guides and documentation on tagyfy.com are researched, written, reviewed and corrected — including our policy on accuracy, sources, product claims and AI assistance."
       />
-      <link rel="canonical" href="https://tagyfy.com/editorial-policy" />
     </Helmet>
 
     <JsonLd

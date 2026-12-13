@@ -1,0 +1,54 @@
+# Tagyfy Pro
+
+> Tagyfy Pro is an AI-powered metadata generator for stock media contributors. It creates titles, descriptions, and keywords for stock images, vectors, and videos, and embeds IPTC/XMP metadata directly into files or exports platform-ready CSVs for Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime, and 123RF. Built and maintained by Salman Ahmad, a stock contributor and software developer based in Pakistan.
+
+## Free Browser Tools
+
+- [Free Online Metadata Generator](https://tagyfy.com/tool): Generate draft titles, descriptions, and keywords for stock images and videos in your browser. Includes an instant Sample Demo that works with no API key.
+- [Free Stock Metadata & Trademark Checker](https://tagyfy.com/metadata-checker): Validate titles and keywords against the rules of Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime, and 123RF, with trademark flagging.
+- [Free Stock CSV Converter & Fixer](https://tagyfy.com/stock-csv-converter): Convert one stock metadata CSV into upload-ready spreadsheets for six marketplaces, with delimiter, UTF-8 BOM, category, and trademark fixes.
+- [Stock Contributor Event Calendar](https://tagyfy.com/event-calendar): Seasonal holidays, commercial sales, and awareness days with Adobe Stock upload lead times, photo/vector/video concepts, and safe keywords.
+- [Marketplace Metadata Limits Reference](https://tagyfy.com/metadata-limits): Title length limits, keyword counts, CSV column names, and common upload errors for six stock marketplaces, each with its official source linked.
+
+## Product
+
+- [Home](https://tagyfy.com/): Tagyfy Pro overview — AI metadata generation, validation, and embedding for stock contributors.
+- [Features](https://tagyfy.com/features): Multi-provider AI (Google Gemini, OpenAI, Groq, Mistral), batch processing, trademark sniffer, confidence scoring, and 6-marketplace CSV export.
+- [Pricing](https://tagyfy.com/pricing): One-off fixed-term licenses (1, 3, 6, 12 months), no subscription, no auto-renewal, with a free 3-day Windows trial.
+- [Download](https://tagyfy.com/download): Tagyfy Pro v1.3.6 for Windows 10 and 11 — publisher verification, system requirements, and uninstall steps.
+- [Free Adobe Stock Chrome Extension](https://tagyfy.com/chrome-extension): Generate and review metadata drafts inside the Adobe Stock contributor dashboard.
+- [Tutorials](https://tagyfy.com/tutorials): Video guides for Gemini API quota, multi-key rotation, and batch setup.
+- [FAQ](https://tagyfy.com/faq): Supported AI providers, media formats, trademark detection, CSV exports, API key safety, and licensing.
+- [About](https://tagyfy.com/about): Who builds and supports Tagyfy Pro.
+
+## Contributor Knowledge Base
+
+- [All Guides](https://tagyfy.com/blogs): Practitioner-written guides for stock media contributors.
+- [How to Write More Distinct AI Stock Prompts: A Six-Part Framework](https://tagyfy.com/blog/i-wasted-200-generations-how-ai-actually-sees-prompts)
+- [Why Strong-Looking Stock Photos Still Get Rejected: Technical, IP and Moderation Diagnostics](https://tagyfy.com/blog/why-does-your-best-photo-keep-getting-rejected-adobe-stock-secret)
+- [Seven Compliance Mistakes That Can Put a Stock Account at Risk](https://tagyfy.com/blog/common-mistakes-account-suspension-adobe-stock)
+- [Cross-Marketplace Stock Metadata Workflow: Titles, Seasonal Tags and Keyword Tiers](https://tagyfy.com/blog/mastering-stock-metadata-title-seo-keyword-guide)
+- [Why Approved Stock Photos May Stop Selling: A Metadata Refresh Checklist](https://tagyfy.com/blog/why-approved-photos-not-selling-update-metadata)
+- [Vision AI for Stock Metadata: How Multimodal Models Read Photos & Vectors (and Where They Hallucinate)](https://tagyfy.com/blog/free-adobe-stock-metadata-generator)
+- [Adobe Stock Title and Keyword Strategy: Long Titles, Ranking Context and Better Metadata](https://tagyfy.com/blog/adobe-stock-title-keyword-strategy)
+- [Adobe Stock Icon Pack Strategy: How to Design Collections Buyers Actually Need](https://tagyfy.com/blog/adobe-stock-icon-pack-strategy)
+- [IPTC, XMP and EXIF Metadata Explained: Which Fields Stock Marketplaces Actually Read](https://tagyfy.com/blog/iptc-xmp-exif-metadata-explained-stock-contributors)
+- [Model and Property Releases for Stock Contributors: When You Need One and Why Releases Fail Review](https://tagyfy.com/blog/model-and-property-releases-stock-photography-guide)
+- [Preparing EPS, AI and SVG Vector Files for Stock Agencies: Technical Pre-Flight Guide](https://tagyfy.com/blog/preparing-eps-svg-vector-files-for-stock-agencies)
+- [Generative AI Submission Rules Across Stock Marketplaces: Policy Comparison and Disclosure Checklist](https://tagyfy.com/blog/generative-ai-stock-submission-rules-comparison)
+- [Commercial vs Editorial Stock Submissions: Captions, Street Photography and Licensing Boundaries](https://tagyfy.com/blog/commercial-vs-editorial-stock-licensing-guide)
+- [Bulk CSV Uploads for Stock Contributors: Column Schemas, UTF-8 Encoding and Fixing Rejected Spreadsheets](https://tagyfy.com/blog/stock-csv-upload-formatting-troubleshooting-guide)
+- [Avoiding 'Similar Content' Rejections on Adobe Stock: How Curation Filters Judge Batch Variations](https://tagyfy.com/blog/adobe-stock-similar-content-rejection-portfolio-curation-guide)
+- [Hidden Visual Trademarks in Stock Media: Architecture, Packaging, UI Mockups, Vehicles & Trade Dress](https://tagyfy.com/blog/hidden-visual-trademarks-stock-photography-illustrations-audit)
+- [Stock Video and Footage Technical Metadata Pre-Flight Guide](https://tagyfy.com/blog/stock-video-footage-technical-metadata-preflight-guide)
+- [Stock Keyword Ordering: Top-10 Search Weight Experiments](https://tagyfy.com/blog/stock-keyword-ordering-top-10-search-weight-experiments)
+- [Generative AI Stock Quality Control: 100% Zoom Checklist](https://tagyfy.com/blog/generative-ai-stock-quality-control-100-percent-zoom-checklist)
+- [Form W-8BEN & US Royalty Tax Withholding Guide for International Stock Contributors](https://tagyfy.com/blog/w8ben-tax-withholding-payout-guide-international-stock-contributors)
+
+## Company & Policies
+
+- [Contact & Support](https://tagyfy.com/contact): Direct support from the developer.
+- [Privacy Policy](https://tagyfy.com/privacy-policy)
+- [Terms of Service](https://tagyfy.com/terms)
+- [Refund Policy](https://tagyfy.com/refund-policy)
+- [Editorial Standards & Corrections](https://tagyfy.com/editorial-policy)

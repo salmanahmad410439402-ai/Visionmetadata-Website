@@ -23,9 +23,8 @@ const Tutorials = () => (
       <title>Tutorials & Video Guides — Gemini API Quota & Batch Setup | Tagyfy Pro</title>
       <meta
         name="description"
-        content="Step-by-step video tutorials and written guides: learn how to get more free Google Gemini API quota across multiple Google Cloud projects, configure multi-key rotation, and run metadata batches in Tagyfy Pro."
+        content="Video tutorials: get more free Gemini API quota, set up multi-key rotation & run metadata batches in Tagyfy Pro — step by step."
       />
-      <link rel="canonical" href="https://tagyfy.com/tutorials" />
     </Helmet>
     <main>
       <TutorialsSection />

@@ -8,9 +8,8 @@ const Features = () => (
       <title>Features — Batch Processing, Trademark Filter & More | Tagyfy Pro</title>
       <meta
         name="description"
-        content="Explore Tagyfy Pro features: multi-AI vision analysis, batch metadata generation, direct IPTC/XMP embedding, trademark sniffer, confidence scoring, and platform-specific CSV exports."
+        content="Tagyfy Pro features: 4-provider AI vision analysis, batch metadata generation, IPTC/XMP embedding, trademark sniffer & 6-marketplace CSV exports."
       />
-      <link rel="canonical" href="https://tagyfy.com/features" />
     </Helmet>
     <main>
       <div className="max-w-3xl mx-auto text-center px-6 pt-8">

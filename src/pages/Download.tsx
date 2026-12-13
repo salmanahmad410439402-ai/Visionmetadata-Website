@@ -7,9 +7,8 @@ const DownloadPage = () => (
       <title>Download Tagyfy Pro for Windows | Free Trial</title>
       <meta
         name="description"
-        content="Download the Tagyfy Pro desktop application for Windows 10 and 11. Full-access 3-day free trial with AI-powered metadata generation and direct file embedding."
+        content="Download Tagyfy Pro v1.3.6 for Windows 10 & 11. Free 3-day trial, publisher verification, system requirements & uninstall steps."
       />
-      <link rel="canonical" href="https://tagyfy.com/download" />
     </Helmet>
     <main>
       <DownloadSection />

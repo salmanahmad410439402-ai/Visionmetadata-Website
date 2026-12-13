@@ -291,9 +291,8 @@ const MetadataChecker = () => {
         </title>
         <meta
           name="description"
-          content="Verify single stock metadata drafts or upload full CSV spreadsheets to audit headers, delimiters, UTF-8 BOM bytes, duplicate filenames, character caps, Top-10 slots, and restricted trademarks across 6 agencies."
+          content="Free metadata & trademark checker: validate titles & keywords against Adobe Stock, Shutterstock, Freepik, Vecteezy, Dreamstime & 123RF."
         />
-        <link rel="canonical" href="https://tagyfy.com/metadata-checker" />
       </Helmet>
 
       <JsonLd
