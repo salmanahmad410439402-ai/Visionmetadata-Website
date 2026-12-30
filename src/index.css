@@ -162,9 +162,8 @@ html.light .grid-bg {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid hsl(215 27% 24%);
-  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.7),
-              0 0 0 1px hsl(215 27% 28% / 0.3),
-              inset 0 1px 0 hsl(215 27% 28% / 0.5);
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 hsl(215 27% 28% / 0.25);
 }
 /* Light mode: solid white card with a clear shadow so it floats off the page */
 html.light .glass-panel {
@@ -205,8 +204,8 @@ html.light .glass-panel {
 /* ── Glowing border on focus cards ──────────────────────────── */
 .card-glow:hover {
   border-color: hsl(243 75% 59% / 0.35);
-  box-shadow: 0 0 0 1px hsl(243 75% 59% / 0.1),
-              0 8px 32px hsl(243 75% 59% / 0.08);
+  box-shadow: 0 0 0 1px hsl(243 75% 59% / 0.08),
+              0 4px 16px hsl(243 75% 59% / 0.05);
 }
 
 /* ── Gradient text ───────────────────────────────────────────── */
@@ -248,8 +247,8 @@ html.light .glass-panel {
 }
 .neon-hover-card:hover {
   border-color: var(--card-color);
-  box-shadow: 0 0 45px color-mix(in srgb, var(--card-color) 50%, transparent),
-              0 0 80px color-mix(in srgb, var(--card-color) 20%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--card-color) 25%, transparent),
+              0 0 48px color-mix(in srgb, var(--card-color) 10%, transparent);
   transform: translateY(-4px);
 }
 .neon-hover-card:hover .neon-icon-wrapper {

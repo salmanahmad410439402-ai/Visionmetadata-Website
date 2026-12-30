@@ -54,7 +54,6 @@ const Index = () => {
 
         {/* 6. Chrome Extension Banner */}
         <section className="py-14 px-6 border-y border-border/80 bg-primary/5 relative overflow-hidden">
-          <div className="absolute right-0 top-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
           <div className="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 mb-4 bg-green-500/10 text-green-400">
@@ -67,7 +66,7 @@ const Index = () => {
               </p>
             </div>
             <Link to="/chrome-extension" className="shrink-0">
-              <Button size="lg" className="h-13 px-8 text-sm font-bold rounded-xl bg-primary text-primary-foreground hover:scale-[1.02] transition-all shadow-[0_0_25px_hsl(var(--primary)/0.4)]">
+              <Button size="lg" className="h-13 px-8 text-sm font-bold rounded-xl bg-primary text-primary-foreground hover:scale-[1.02] transition-all shadow-lg shadow-primary/20">
                 Get Free Extension
               </Button>
             </Link>
@@ -78,7 +77,7 @@ const Index = () => {
         <FAQPreview />
 
         {/* 9. Final Call to Action */}
-        <section className="py-20 px-6 relative overflow-hidden bg-gradient-to-b from-background via-primary/5 to-background border-t border-border/60">
+        <section className="py-20 px-6 relative overflow-hidden border-t border-border/60">
           <div className="max-w-4xl mx-auto text-center relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5" />
@@ -125,7 +124,7 @@ const Index = () => {
 
             <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
               {/* Features */}
-              <Link to="/features" className="reveal reveal-delay-2 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.2)]">
+              <Link to="/features" className="reveal reveal-delay-2 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
                     <Zap className="w-4 h-4 text-primary" />
@@ -139,7 +138,7 @@ const Index = () => {
               </Link>
 
               {/* Pricing */}
-              <Link to="/pricing" className="reveal reveal-delay-3 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.2)]">
+              <Link to="/pricing" className="reveal reveal-delay-3 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
                     <DollarSign className="w-4 h-4 text-primary" />
@@ -153,7 +152,7 @@ const Index = () => {
               </Link>
 
               {/* Download */}
-              <Link to="/download" className="reveal reveal-delay-3 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.2)]">
+              <Link to="/download" className="reveal reveal-delay-3 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
                     <Download className="w-4 h-4 text-primary" />
@@ -167,7 +166,7 @@ const Index = () => {
               </Link>
 
               {/* Contact & Support */}
-              <Link to="/contact" className="reveal reveal-delay-4 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.2)]">
+              <Link to="/contact" className="reveal reveal-delay-4 group glass-panel rounded-2xl p-5 transition-all duration-300 border-white/5 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
                     <Mail className="w-4 h-4 text-primary" />

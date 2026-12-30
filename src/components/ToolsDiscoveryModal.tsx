@@ -164,7 +164,7 @@ const ToolsDiscoveryModal = () => {
       {nudgeVisible && !open && (
         <aside
           aria-label="New contributor tools announcement"
-          className="fixed bottom-4 right-4 z-40 max-w-sm rounded-2xl border border-primary/35 bg-card/95 backdrop-blur-xl p-4 shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-300"
+          className="fixed bottom-4 right-4 z-40 max-w-sm rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-4 shadow-lg animate-in fade-in slide-in-from-bottom-3 duration-300"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1.5">
