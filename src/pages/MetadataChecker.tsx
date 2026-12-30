@@ -121,6 +121,20 @@ const MetadataChecker = () => {
   const [rawKeywords, setRawKeywords] = useState(PRESETS[0].keywords);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
+  // The form starts with a sample asset so a result is visible at once.
+  // Treat the fields as demo data while they still match one of the presets.
+  const isDemoData = useMemo(
+    () =>
+      PRESETS.some(
+        (p) =>
+          p.filename === filename &&
+          p.title === title &&
+          p.description === description &&
+          p.keywords === rawKeywords
+      ),
+    [filename, title, description, rawKeywords]
+  );
+
   // CSV verification state
   const csvInputRef = useRef<HTMLInputElement | null>(null);
   const [csvFilename, setCsvFilename] = useState("sample-clean-adobe.csv");
@@ -359,6 +373,47 @@ const MetadataChecker = () => {
               </button>
             </div>
           </div>
+
+          {/* Primary actions — the tool first, intro below */}
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+            <Button
+              type="button"
+              size="lg"
+              onClick={() => {
+                setMode("csv");
+                setTimeout(() => {
+                  document
+                    .getElementById("csv-upload-bar")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 80);
+              }}
+              className="gap-2 font-bold rounded-xl"
+            >
+              <Upload className="w-4 h-4" />
+              Upload CSV to Verify
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => {
+                setMode("single");
+                setFilename(PRESETS[0].filename);
+                setTitle(PRESETS[0].title);
+                setDescription(PRESETS[0].description);
+                setRawKeywords(PRESETS[0].keywords);
+                setTimeout(() => {
+                  document
+                    .getElementById("single-check-form")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 80);
+              }}
+              className="gap-2 font-bold rounded-xl"
+            >
+              <Sparkles className="w-4 h-4 text-primary" />
+              Try a Sample Check — No File Needed
+            </Button>
+          </div>
         </header>
 
         {/* ═══════════════════════════════════════════════════════════════════ */}
@@ -387,7 +442,7 @@ const MetadataChecker = () => {
               ))}
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 onClick={() => {
                   setFilename("my-asset-01.jpg");
@@ -395,15 +450,42 @@ const MetadataChecker = () => {
                   setDescription("");
                   setRawKeywords("");
                 }}
-                className="rounded-xl text-xs text-muted-foreground"
+                className="rounded-xl text-xs font-bold"
               >
                 <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
-                Clear Fields
+                Clear Fields — Start Empty
               </Button>
             </div>
 
+            {/* Demo-data notice: the form starts with a sample asset */}
+            {isDemoData && (
+              <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-foreground">
+                <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span>
+                  <strong>Demo data loaded</strong> — this is a sample asset, not your
+                  file. Replace it with your own title, description and keywords, or
+                  clear the fields to start empty.
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setFilename("my-asset-01.jpg");
+                    setTitle("");
+                    setDescription("");
+                    setRawKeywords("");
+                  }}
+                  className="rounded-xl text-xs font-bold gap-1"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Clear Fields — Start Empty
+                </Button>
+              </div>
+            )}
+
             {/* Main Single-Asset Grid */}
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div id="single-check-form" className="grid lg:grid-cols-12 gap-8 items-start">
               {/* Left Input Column */}
               <div className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-border/80 space-y-6">
                 <div>
@@ -679,6 +761,7 @@ const MetadataChecker = () => {
           <div className="space-y-8">
             {/* Upload Bar + Sample CSV Presets */}
             <section
+              id="csv-upload-bar"
               onDragOver={(e) => {
                 e.preventDefault();
                 setIsDraggingCsv(true);
