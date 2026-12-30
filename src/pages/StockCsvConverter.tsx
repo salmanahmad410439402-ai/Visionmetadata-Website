@@ -96,6 +96,7 @@ const StockCsvConverter = () => {
   const [selectedPreviewAgency, setSelectedPreviewAgency] = useState<TargetAgencyId>("shutterstock");
   const [showMappingPanel, setShowMappingPanel] = useState<boolean>(false);
   const [showPasteBox, setShowPasteBox] = useState<boolean>(false);
+  const [showAdvancedFixers, setShowAdvancedFixers] = useState<boolean>(false);
   const [filterMode, setFilterMode] = useState<"all" | "warnings">("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [copiedPreview, setCopiedPreview] = useState<boolean>(false);
@@ -331,21 +332,14 @@ const StockCsvConverter = () => {
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground">
           Multi-Agency Stock CSV Converter &amp; Fixer
         </h1>
-        <p className="text-base text-muted-foreground max-w-3xl leading-relaxed">
-          Upload one CSV spreadsheet — from <strong>Adobe Stock</strong>, <strong>Shutterstock</strong>,{" "}
-          <strong>Freepik</strong>, <strong>Vecteezy</strong>, <strong>Dreamstime</strong>, <strong>123RF</strong>,
-          Lightroom, or Excel — and convert the entire batch into verified upload files for all six stock portals at
-          once. Automatically handles Freepik semicolons (<code>;</code>), BOM/no-BOM encoding rules, category
-          crosswalk mapping, duplicate keywords, and restricted trademark checks locally in your browser.
-        </p>
 
         {/* Preset & Upload Bar */}
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <Button
             type="button"
-            size="sm"
+            size="lg"
             onClick={() => fileInputRef.current?.click()}
-            className="gap-1.5 font-semibold"
+            className="gap-1.5 font-bold h-11 px-6 text-sm"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload CSV / TSV File
@@ -413,6 +407,14 @@ const StockCsvConverter = () => {
             {showMappingPanel ? "Hide Column Mapping" : "Column Mapping"}
           </Button>
         </div>
+
+        <p className="text-base text-muted-foreground max-w-3xl leading-relaxed">
+          Upload one CSV spreadsheet — from <strong>Adobe Stock</strong>, <strong>Shutterstock</strong>,{" "}
+          <strong>Freepik</strong>, <strong>Vecteezy</strong>, <strong>Dreamstime</strong>, <strong>123RF</strong>,
+          Lightroom, or Excel — and convert the entire batch into verified upload files for all six stock portals at
+          once. Automatically handles Freepik semicolons (<code>;</code>), BOM/no-BOM encoding rules, category
+          crosswalk mapping, duplicate keywords, and restricted trademark checks locally in your browser.
+        </p>
       </header>
 
       {/* Drag-and-Drop Zone + Detection Summary */}
@@ -599,6 +601,25 @@ const StockCsvConverter = () => {
             </div>
           </div>
 
+          {/* Advanced fixer options — hidden by default so first-time users see Upload, sample & Download first */}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setShowAdvancedFixers((v) => !v)}
+            aria-expanded={showAdvancedFixers}
+            className="gap-1.5 text-xs w-full justify-between"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              Advanced fixer options
+            </span>
+            <span aria-hidden="true">{showAdvancedFixers ? "Hide" : "Show"}</span>
+          </Button>
+
+          {showAdvancedFixers && (
+            <>
+
           {/* Checkboxes */}
           <div className="space-y-2.5 pt-1 text-xs">
             <label className="flex items-start gap-2.5 cursor-pointer">
@@ -768,6 +789,8 @@ const StockCsvConverter = () => {
               )}
             </div>
           </div>
+            </>
+          )}
         </section>
 
         {/* Right: 1-Click Export Hub & Live Agency Output Preview */}

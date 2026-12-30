@@ -836,7 +836,7 @@ export const Dashboard = () => {
 
         {filteredAssets.length === 0 && assets.length === 0 && !showUploadZone ? (
           <motion.div
-            className="flex flex-col items-center justify-center py-24"
+            className="flex flex-col items-center justify-center py-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
@@ -861,19 +861,10 @@ export const Dashboard = () => {
                 Upload your images and videos to generate optimized metadata for Adobe Stock, Freepik, and Shutterstock.
               </p>
 
-              <div className="max-w-md mx-auto p-3 rounded-xl bg-primary/5 border border-primary/20 text-xs text-secondary text-left space-y-1 mt-2">
-                <p className="font-bold text-primary flex items-center gap-1.5 text-xs">
-                  <span>💡 Vector Contributor Tip (EPS & AI):</span>
-                </p>
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  Always upload your vector file alongside its same-named JPG preview (e.g. <code className="font-mono text-primary font-bold">design.eps</code> + <code className="font-mono text-primary font-bold">design.jpg</code>) so AI vision can analyze the artwork and embed metadata.
-                </p>
-              </div>
-
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
                 <button
                   onClick={handleUpload}
-                  className="w-full sm:w-auto px-8 py-3.5 btn-primary-glow rounded-xl font-semibold"
+                  className="w-full sm:w-auto px-10 py-4 btn-primary-glow rounded-xl font-bold text-base"
                 >
                   Upload Your First Asset
                 </button>
@@ -903,6 +894,15 @@ export const Dashboard = () => {
                 >
                   Try Sample Demo (No API Key)
                 </button>
+              </div>
+
+              <div className="max-w-md mx-auto p-3 rounded-xl bg-primary/5 border border-primary/20 text-xs text-secondary text-left space-y-1 mt-2">
+                <p className="font-bold text-primary flex items-center gap-1.5 text-xs">
+                  <span>💡 Vector Contributor Tip (EPS & AI):</span>
+                </p>
+                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                  Always upload your vector file alongside its same-named JPG preview (e.g. <code className="font-mono text-primary font-bold">design.eps</code> + <code className="font-mono text-primary font-bold">design.jpg</code>) so AI vision can analyze the artwork and embed metadata.
+                </p>
               </div>
             </div>
           </motion.div>

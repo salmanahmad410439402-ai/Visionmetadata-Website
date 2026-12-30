@@ -450,45 +450,6 @@ const EventCalendar = () => {
           </div>
         </header>
 
-        {/* Inline "Prime Upload Window Right Now" Strip (Always crawlable & immediately visible) */}
-        <section className="glass-panel rounded-3xl p-5 sm:p-6 border border-emerald-500/25 bg-emerald-500/[0.03] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Flame className="w-5 h-5 text-emerald-500 shrink-0" />
-              <h2 className="text-base sm:text-lg font-bold text-foreground">
-                Create &amp; Upload Now (6–10 Weeks Ahead of Peak Buyer Searches)
-              </h2>
-            </div>
-            <span className="text-xs text-muted-foreground">
-              Agencies &amp; corporate buyers download seasonal stock weeks before the event date
-            </span>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {uploadNowEvents.slice(0, 4).map((ev) => (
-              <button
-                key={ev.id}
-                type="button"
-                onClick={() => handleJumpToEvent(ev)}
-                className="text-left rounded-2xl border border-border/80 bg-background/70 p-3.5 hover:border-emerald-500/50 transition-all space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono font-semibold text-emerald-500">
-                    In {ev.daysUntil} days
-                  </span>
-                  <DemandBadge level={ev.demandLevel} />
-                </div>
-                <p className="text-xs sm:text-sm font-bold text-foreground line-clamp-1">
-                  {ev.name}
-                </p>
-                <p className="text-[11px] text-muted-foreground">
-                  {formatShortDate(ev.nextDate)} · {ev.category}
-                </p>
-              </button>
-            ))}
-          </div>
-        </section>
-
         {/* Search by Date, Month, Keyword & Category Controls */}
         <section className="glass-panel rounded-3xl p-5 sm:p-6 border border-border/80 space-y-5">
           <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
@@ -636,6 +597,46 @@ const EventCalendar = () => {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+
+        {/* Inline "Prime Upload Window Right Now" Strip (Always crawlable & immediately visible) */}
+        <section className="glass-panel rounded-3xl p-5 sm:p-6 border border-emerald-500/25 bg-emerald-500/[0.03] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Flame className="w-5 h-5 text-emerald-500 shrink-0" />
+              <h2 className="text-base sm:text-lg font-bold text-foreground">
+                Create &amp; Upload Now (6–10 Weeks Ahead of Peak Buyer Searches)
+              </h2>
+            </div>
+            <span className="text-xs text-muted-foreground">
+              Agencies &amp; corporate buyers download seasonal stock weeks before the event date
+            </span>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {uploadNowEvents.slice(0, 4).map((ev) => (
+              <button
+                key={ev.id}
+                type="button"
+                onClick={() => handleJumpToEvent(ev)}
+                className="text-left rounded-2xl border border-border/80 bg-background/70 p-3.5 hover:border-emerald-500/50 transition-all space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono font-semibold text-emerald-500">
+                    In {ev.daysUntil} days
+                  </span>
+                  <DemandBadge level={ev.demandLevel} />
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-foreground line-clamp-1">
+                  {ev.name}
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  {formatShortDate(ev.nextDate)} · {ev.category}
+                </p>
+              </button>
+            ))}
           </div>
         </section>
 
