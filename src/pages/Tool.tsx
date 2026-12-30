@@ -1,33 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Helmet } from "react-helmet-async";
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { SettingsProvider } from '@/contexts/SettingsContext';
 import { AssetsProvider } from '@/contexts/AssetsContext';
 import { Dashboard } from '@/components/software-ui/dashboard/Dashboard';
 import { JsonLd, webAppSchema } from '@/lib/structuredData';
 import { Play, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
 
 export const ToolPage: React.FC = () => {
-  const navigate = useNavigate();
   const [showBanner, setShowBanner] = useState(true);
-
-  useEffect(() => {
-    // Show top notification toast when webapp is opened
-    const timer = setTimeout(() => {
-      toast("🎬 Watch Step-by-Step Tutorial", {
-        description: "Learn how to generate metadata drafts and embed files in the Tagyfy workflow.",
-        action: {
-          label: "Watch Tutorial",
-          onClick: () => navigate("/tutorials"),
-        },
-        duration: 9000,
-      });
-    }, 800);
-
-    return () => clearTimeout(timer);
-  }, [navigate]);
 
   return (
     <SettingsProvider>
@@ -44,9 +26,8 @@ export const ToolPage: React.FC = () => {
           
           {/* Top Tutorial Notification Banner */}
           {showBanner && (
-            <div className="w-full bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 border-b border-primary/30 px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm z-40 relative shadow-sm">
+            <div className="w-full bg-muted/60 border-b border-border px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm z-40 relative">
               <div className="flex items-center gap-2.5 mx-auto">
-                <span className="flex h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse shrink-0" />
                 <span className="font-bold text-foreground">Need help getting started?</span>
                 <span className="hidden sm:inline text-secondary font-medium">• Watch the complete video tutorial & workflow guide</span>
                 <Link to="/tutorials">

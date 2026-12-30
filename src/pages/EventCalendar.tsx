@@ -412,7 +412,7 @@ const EventCalendar = () => {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-foreground tracking-tight leading-tight">
-            Stock Contributor <span className="text-gradient-flow">Event Calendar</span>
+            Stock Contributor <span className="text-gradient">Event Calendar</span>
           </h1>
 
           <p className="text-sm sm:text-base text-secondary leading-relaxed">
@@ -678,9 +678,9 @@ const EventCalendar = () => {
                 <article
                   key={ev.id}
                   id={`event-card-${ev.id}`}
-                  className={`glass-panel rounded-3xl p-6 border transition-all space-y-5 ${
+                  className={`glass-panel rounded-2xl p-5 border transition-all space-y-4 ${
                     isHighlighted
-                      ? "border-primary ring-2 ring-primary/40 shadow-xl"
+                      ? "border-primary ring-1 ring-primary/40 shadow-lg"
                       : "border-border/80 hover:border-primary/35"
                   }`}
                 >
@@ -832,7 +832,7 @@ const EventCalendar = () => {
         )}
 
         {/* Practitioner Strategy Guide (SEO + Helpful Content Context) */}
-        <section className="glass-panel rounded-3xl p-6 sm:p-10 border border-border/80 space-y-6">
+        <section className="glass-panel rounded-3xl p-6 sm:p-8 border border-border/80 space-y-6">
           <h2 className="text-xl sm:text-2xl font-bold text-foreground">
             How Stock Contributors Maximize Seasonal Event Sales on Adobe Stock
           </h2>
